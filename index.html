@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>QR Studio Pro Max | استودیو کیوآر کد</title>
+<meta name="description" content="استودیو حرفه‌ای ساخت کیوآر کد با خروجی PNG و وکتور SVG">
+<meta name="color-scheme" content="dark">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#020617">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="QR Studio Pro Max">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- فونت بدون بلاک‌کردن رندر؛ تا لود شدن، فونت سیستم نمایش داده می‌شود -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap"></noscript>
+<!-- موتور QR: jsDelivr (اصلی) و unpkg (پشتیبان، داخل اسکریپت) | برای حداکثر سرعت می‌توانید فایل را کنار پروژه بگذارید و src را به ./qr-code-styling.js تغییر دهید -->
+<script defer src="https://cdn.jsdelivr.net/npm/qr-code-styling@1.5.0/lib/qr-code-styling.js" crossorigin="anonymous"></script>
+<style>
+:root{color-scheme:dark;--bg:#020617;--card:#0a1122;--fld:#060b19;--ln:rgba(148,163,184,.16);--tx:#e8edf6;--mu:#94a3b8;--ac:#22d3ee;--ac2:#0ea5e9;--f:Vazirmatn,"Segoe UI",Tahoma,system-ui,sans-serif;--m:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+[hidden],.hidden{display:none!important}
+::selection{background:var(--ac);color:#000}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+body{font:14px/1.7 var(--f);color:var(--tx);background:radial-gradient(800px 380px at 50% -120px,#0c2a40,transparent 70%) no-repeat,var(--bg);min-height:100vh;padding:max(16px,env(safe-area-inset-top)) 16px 24px;-webkit-font-smoothing:antialiased}
+.app{max-width:1040px;margin:0 auto;display:grid;gap:16px}
+header{display:flex;align-items:center;gap:12px;padding:4px 2px}
+.logo{width:46px;height:46px;flex:none;border-radius:15px;display:grid;place-items:center;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#04121a;box-shadow:0 8px 24px -8px rgba(34,211,238,.6)}
+h1{font-size:22px;font-weight:800;line-height:1.25}
+header p,small{color:var(--mu);font-size:12px;display:block;line-height:1.5}
+.card{background:var(--card);border:1px solid var(--ln);border-radius:20px;padding:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 14px 34px -18px #000}
+.layout{display:grid;gap:16px;grid-template-areas:"c" "p" "s"}
+.a-c{grid-area:c;position:relative;z-index:5}.a-p{grid-area:p}.a-s{grid-area:s}
+@media(min-width:1024px){.layout{grid-template-columns:minmax(0,1fr) 340px;grid-template-areas:"c p" "s p";align-items:start;gap:20px}.a-p{position:sticky;top:20px}}
+.h{font-size:12px;font-weight:800;color:var(--mu);margin-bottom:12px}
+.lbl{display:block;font-size:12px;font-weight:600;color:#cbd5e1;margin-bottom:6px}
+.panel{margin-top:14px;padding:14px;background:rgba(2,6,23,.55);border:1px solid var(--ln);border-radius:16px}
+.fs{display:grid;gap:14px}
+.g2{display:grid;gap:12px;grid-template-columns:1fr}
+@media(min-width:560px){.g2{grid-template-columns:1fr 1fr}}
+.g2.f2{grid-template-columns:1fr 1fr}
+.in{width:100%;min-height:44px;padding:9px 14px;background:var(--fld);border:1px solid var(--ln);border-radius:12px;color:var(--tx);font:inherit;font-size:16px;transition:border-color .15s,box-shadow .15s}
+@media(min-width:640px){.in{font-size:14px}}
+.in:focus{outline:0;border-color:var(--ac);box-shadow:0 0 0 3px rgba(34,211,238,.15)}
+.in::placeholder{color:#475569}
+textarea.in{resize:vertical;min-height:84px}
+select.in{appearance:none;-webkit-appearance:none;padding-left:34px;background:var(--fld) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' fill='none' stroke='%2322d3ee' stroke-width='2'%3E%3Cpath d='m2 4 4 4 4-4'/%3E%3C/svg%3E") no-repeat left 13px center}
+.ltr{direction:ltr;text-align:left}
+.ic{width:38px;height:38px;flex:none;display:grid;place-items:center;font-size:19px;border-radius:12px;background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.22)}
+.dd{position:relative}
+#dropdown-toggle{width:100%;display:flex;align-items:center;gap:12px;padding:10px 14px;background:var(--fld);border:1px solid var(--ln);border-radius:14px;color:inherit;font:inherit;text-align:right;cursor:pointer;transition:border-color .15s}
+#dropdown-toggle:hover,#dropdown-toggle[aria-expanded=true]{border-color:rgba(34,211,238,.55)}
+.tt{flex:1;min-width:0}.tt b{display:block;font-size:14px;font-weight:600;color:#a5f3fc}
+#dropdown-arrow{font-size:10px;color:var(--ac);transition:transform .2s}
+#dropdown-menu{position:absolute;inset-inline:0;top:calc(100% + 8px);z-index:40;max-height:min(60vh,420px);overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#334155 transparent;padding:8px;display:grid;gap:4px;background:#0b1326;border:1px solid var(--ln);border-radius:16px;box-shadow:0 24px 48px -12px #000}
+@media(min-width:640px){#dropdown-menu{grid-template-columns:1fr 1fr}}
+.grp{grid-column:1/-1;padding:8px 8px 4px;font-size:11px;font-weight:800;color:#64748b;border-bottom:1px solid rgba(148,163,184,.1)}
+.dropdown-item{display:flex;align-items:center;gap:10px;padding:8px;border:1px solid transparent;border-radius:12px;background:none;color:inherit;font:inherit;text-align:right;cursor:pointer}
+.dropdown-item:hover,.dropdown-item.on{background:rgba(34,211,238,.08);border-color:rgba(34,211,238,.25)}
+.dropdown-item .ic{width:34px;height:34px;font-size:17px}
+.dropdown-item b{display:block;font-size:13px;font-weight:600}
+.seg{display:flex;gap:4px;padding:4px;background:var(--fld);border:1px solid var(--ln);border-radius:12px}
+.seg label{flex:1;position:relative}
+.seg input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.seg span{display:block;text-align:center;padding:7px 4px;border-radius:9px;font-size:12px;font-weight:600;color:var(--mu);transition:background .15s,color .15s}
+.seg input:checked+span{background:rgba(34,211,238,.16);color:var(--ac)}
+.seg input:focus-visible+span{outline:2px solid var(--ac)}
+.clr{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;background:var(--fld);border:1px solid var(--ln);border-radius:12px;font-size:12px;font-weight:600}
+.clr div{display:flex;align-items:center;gap:8px;font-family:var(--m);color:var(--mu)}
+input[type=color]{width:30px;height:30px;padding:0;border:1px solid var(--ln);border-radius:8px;background:none;cursor:pointer}
+input[type=color]::-webkit-color-swatch-wrapper{padding:0}
+input[type=color]::-webkit-color-swatch{border:0;border-radius:7px}
+.logo-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px;border:1px dashed rgba(148,163,184,.3);border-radius:14px}
+.logo-row b{font-size:13px;font-weight:600}
+.acts2{display:flex;gap:8px;align-items:center}
+.btn{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:0 16px;border-radius:13px;border:1px solid var(--ln);background:#111b30;color:var(--tx);font:inherit;font-weight:600;cursor:pointer;transition:transform .1s,background .15s,filter .15s}
+.btn:hover{background:#17233d}.btn:active{transform:scale(.97)}
+.btn.p{background:linear-gradient(135deg,var(--ac),var(--ac2));border:0;color:#04121a;font-weight:800;box-shadow:0 8px 22px -8px rgba(34,211,238,.55)}
+.btn.p:hover{filter:brightness(1.08)}
+.btn.s{min-height:40px;font-size:12px;color:var(--mu);background:transparent}
+.btn.sm{min-height:36px;padding:0 14px;font-size:12px;color:var(--ac)}
+.btn.p.sm{color:#04121a}
+.btn.d{color:#fda4af;background:rgba(244,63,94,.1);border-color:rgba(244,63,94,.3)}
+.ins{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;border-color:rgba(34,211,238,.3)}
+.ins b{font-size:13px}
+.pv{display:grid;gap:14px}
+.pvh{display:flex;justify-content:space-between;align-items:center}
+.tag{font:700 10px var(--m);color:var(--ac);background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.25);padding:2px 8px;border-radius:99px}
+#canvas-container{width:100%;max-width:300px;margin:0 auto;aspect-ratio:1;padding:10px;display:grid;place-items:center;background:#050a16;border:1px solid var(--ln);border-radius:22px;box-shadow:0 0 40px -12px rgba(34,211,238,.3);overflow:hidden;color:var(--mu);font-size:12px;text-align:center}
+#canvas-container canvas{width:100%;height:auto;display:block;border-radius:14px}
+.acts{display:grid;gap:10px;grid-template-columns:1fr 1fr}.acts .full{grid-column:1/-1}
+footer{display:flex;justify-content:flex-end}
+footer div{direction:ltr;font:600 10px var(--m);letter-spacing:.16em;color:#64748b;padding:4px 10px;border:1px solid rgba(148,163,184,.12);border-radius:8px;user-select:none}
+footer b{color:#cbd5e1;font-weight:600}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+</style>
+</head>
+<body>
+<div class="app">
+  <div id="install-banner" class="card ins hidden">
+    <div><b>نصب نسخه اپلیکیشن (PWA)</b><small>دسترسی سریع و بدون نیاز به اینترنت</small></div>
+    <button id="btn-install" type="button" class="btn p sm">نصب اپ</button>
+  </div>
+
+  <header>
+    <div class="logo"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 14h3v3M21 14v.01M14 21h3M21 17v4"/></svg></div>
+    <div><h1>QR Studio Pro Max</h1><p>تولید حرفه‌ای کیوآر با پشتیبانی هوشمند از کلیه فرمت‌ها</p></div>
+  </header>
+
+  <main class="layout">
+    <section class="card a-c">
+      <div class="h">۱ · نوع و محتوای کد</div>
+      <div class="dd" id="type-dropdown-container">
+        <button id="dropdown-toggle" type="button" aria-haspopup="listbox" aria-expanded="false">
+          <span class="ic" id="selected-icon">🔗</span>
+          <span class="tt"><b id="selected-label">آدرس وب‌سایت (URL)</b><small id="selected-desc">لینک مستقیم اینترنتی</small></span>
+          <span id="dropdown-arrow" aria-hidden="true">▼</span>
+        </button>
+        <div id="dropdown-menu" class="hidden" role="listbox"><div class="grp">ارتباطات و اطلاعات شخصی</div><button type="button" class="dropdown-item" role="option" data-type="vcard" data-icon="👤" data-title="ذخیره مخاطب (vCard)"><span class="ic">👤</span><span><b>ذخیره مخاطب (vCard)</b><small>ذخیره خودکار در مخاطبین</small></span></button><button type="button" class="dropdown-item" role="option" data-type="phone" data-icon="📞" data-title="تماس تلفنی مستقیم"><span class="ic">📞</span><span><b>تماس تلفنی مستقیم</b><small>شماره‌گیری سریع تماس</small></span></button><button type="button" class="dropdown-item" role="option" data-type="sms" data-icon="💬" data-title="ارسال پیامک آماده"><span class="ic">💬</span><span><b>ارسال پیامک آماده</b><small>متن و شماره آماده</small></span></button><button type="button" class="dropdown-item" role="option" data-type="email" data-icon="✉️" data-title="ارسال ایمیل هوشمند"><span class="ic">✉️</span><span><b>ایمیل (Email)</b><small>گیرنده، موضوع و متن</small></span></button><div class="grp">شبکه و اینترنت</div><button type="button" class="dropdown-item on" role="option" data-type="url" data-icon="🔗" data-title="آدرس وب‌سایت (URL)"><span class="ic">🔗</span><span><b>آدرس وب‌سایت</b><small>لینک مستقیم اینترنتی</small></span></button><button type="button" class="dropdown-item" role="option" data-type="wifi" data-icon="📶" data-title="اتصال به شبکه وای‌فای"><span class="ic">📶</span><span><b>اتصال به وای‌فای</b><small>اتصال بدون تایپ رمز</small></span></button><div class="grp">مالی و تجاری</div><button type="button" class="dropdown-item" role="option" data-type="bank" data-icon="💳" data-title="اطلاعات حساب بانکی"><span class="ic">💳</span><span><b>اطلاعات حساب بانکی</b><small>کارت، شبا و حساب</small></span></button><button type="button" class="dropdown-item" role="option" data-type="crypto" data-icon="🪙" data-title="کیف پول ارز دیجیتال"><span class="ic">🪙</span><span><b>کیف پول کریپتو</b><small>بیت‌کوین، اتریوم و تتر</small></span></button><div class="grp">ابزارهای کاربردی</div><button type="button" class="dropdown-item" role="option" data-type="text" data-icon="📝" data-title="متن دلخواه یا یادداشت"><span class="ic">📝</span><span><b>متن دلخواه</b><small>پیام، شعر، یادداشت</small></span></button><button type="button" class="dropdown-item" role="option" data-type="location" data-icon="📍" data-title="موقعیت جغرافیایی"><span class="ic">📍</span><span><b>موقعیت جغرافیایی</b><small>مسیریابی با گوگل مپ</small></span></button><button type="button" class="dropdown-item" role="option" data-type="event" data-icon="📅" data-title="ثبت رویداد در تقویم"><span class="ic">📅</span><span><b>رویداد تقویم</b><small>زمان‌بندی و جلسه</small></span></button></div>
+      </div>
+      <div class="panel"><div id="form-url" class="type-form fs"><div><label class="lbl" for="input-url">آدرس وب‌سایت یا لینک اینترنتی</label><input class="in ltr" type="url" id="input-url" placeholder="https://example.com" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="url"></div></div><div id="form-bank" class="type-form fs hidden"><div class="g2"><div><label class="lbl" for="bank-holder">نام صاحب حساب</label><input class="in" type="text" id="bank-holder" placeholder="" ></div><div><label class="lbl" for="bank-name">نام بانک</label><input class="in" type="text" id="bank-name" placeholder="مثلاً ملت" ></div></div><div><label class="lbl" for="bank-card">شماره کارت (۱۶ رقمی)</label><input class="in ltr" type="text" id="bank-card" placeholder="6037-xxxx-xxxx-xxxx" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="numeric"></div><div class="g2"><div><label class="lbl" for="bank-acc">شماره حساب</label><input class="in ltr" type="text" id="bank-acc" placeholder="شماره حساب" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="numeric"></div><div><label class="lbl" for="bank-iban">شماره شبا (IBAN)</label><input class="in ltr" type="text" id="bank-iban" placeholder="IR000000000000000000000000" autocomplete="off" autocapitalize="off" spellcheck="false" ></div></div></div><div id="form-text" class="type-form fs hidden"><div><label class="lbl" for="input-text">متن دلخواه یا توضیحات</label><textarea class="in" id="input-text" rows="4" placeholder="متن مورد نظرتان را اینجا بنویسید..."></textarea></div></div><div id="form-wifi" class="type-form fs hidden"><div class="g2"><div><label class="lbl" for="wifi-ssid">نام شبکه (SSID)</label><input class="in" type="text" id="wifi-ssid" placeholder="" ></div><div><label class="lbl" for="wifi-pass">رمز عبور وای‌فای</label><input class="in ltr" type="text" id="wifi-pass" placeholder="" autocomplete="off" autocapitalize="off" spellcheck="false" ></div></div><div><span class="lbl">نوع امنیت</span><div class="seg"><label><input type="radio" name="wifi-type" value="WPA" checked><span>WPA/WPA2</span></label><label><input type="radio" name="wifi-type" value="WEP"><span>WEP</span></label><label><input type="radio" name="wifi-type" value="nopass"><span>بدون رمز</span></label></div></div></div><div id="form-phone" class="type-form fs hidden"><div><label class="lbl" for="input-phone">شماره تماس جهت شماره‌گیری مستقیم</label><input class="in ltr" type="tel" id="input-phone" placeholder="0912xxxxxxx" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="tel"></div></div><div id="form-sms" class="type-form fs hidden"><div><label class="lbl" for="sms-phone">شماره گیرنده</label><input class="in ltr" type="tel" id="sms-phone" placeholder="0912xxxxxxx" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="tel"></div><div><label class="lbl" for="sms-body">متن پیش‌فرض پیامک</label><textarea class="in" id="sms-body" rows="3" placeholder="متن پیامک..."></textarea></div></div><div id="form-email" class="type-form fs hidden"><div><label class="lbl" for="email-to">آدرس ایمیل گیرنده</label><input class="in ltr" type="email" id="email-to" placeholder="name@example.com" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="email"></div><div><label class="lbl" for="email-subject">موضوع ایمیل</label><input class="in" type="text" id="email-subject" placeholder="" ></div><div><label class="lbl" for="email-body">متن ایمیل</label><textarea class="in" id="email-body" rows="3" placeholder=""></textarea></div></div><div id="form-vcard" class="type-form fs hidden"><div class="g2"><div><label class="lbl" for="vcard-fn">نام و نام خانوادگی</label><input class="in" type="text" id="vcard-fn" placeholder="" ></div></div><div class="g2"><div><label class="lbl" for="vcard-org">شرکت / سازمان</label><input class="in" type="text" id="vcard-org" placeholder="" ></div><div><label class="lbl" for="vcard-title">عنوان شغلی</label><input class="in" type="text" id="vcard-title" placeholder="" ></div></div><div class="fs"><span class="lbl">شماره‌های تماس</span><div id="vcard-phones" class="fs"></div><button type="button" id="add-vcard-phone" class="btn sm">➕ افزودن شماره تماس</button></div><div class="g2"><div><label class="lbl" for="vcard-email">ایمیل</label><input class="in ltr" type="email" id="vcard-email" placeholder="name@example.com" autocomplete="off" autocapitalize="off" spellcheck="false" ></div><div><label class="lbl" for="vcard-website">وب‌سایت</label><input class="in ltr" type="url" id="vcard-website" placeholder="https://example.com" autocomplete="off" autocapitalize="off" spellcheck="false" ></div></div><span class="lbl">شبکه‌های اجتماعی و لینک‌ها</span><div class="g2"><div><label class="lbl" for="vcard-instagram">اینستاگرام</label><input class="in ltr" type="url" id="vcard-instagram" placeholder="لینک پروفایل" autocomplete="off" autocapitalize="off" spellcheck="false" ></div><div><label class="lbl" for="vcard-whatsapp">واتساپ</label><input class="in ltr" type="url" id="vcard-whatsapp" placeholder="لینک wa.me" autocomplete="off" autocapitalize="off" spellcheck="false" ></div></div><div class="g2"><div><label class="lbl" for="vcard-telegram">تلگرام</label><input class="in ltr" type="url" id="vcard-telegram" placeholder="لینک t.me" autocomplete="off" autocapitalize="off" spellcheck="false" ></div><div><label class="lbl" for="vcard-bale">بله</label><input class="in ltr" type="url" id="vcard-bale" placeholder="لینک پروفایل / گفتگو" autocomplete="off" autocapitalize="off" spellcheck="false" ></div></div><div class="g2"><div><label class="lbl" for="vcard-eitaa">ایتا</label><input class="in ltr" type="url" id="vcard-eitaa" placeholder="لینک پروفایل / گفتگو" autocomplete="off" autocapitalize="off" spellcheck="false" ></div><div><label class="lbl" for="vcard-location">لوکیشن</label><input class="in ltr" type="url" id="vcard-location" placeholder="Google Maps Link" autocomplete="off" autocapitalize="off" spellcheck="false" ></div></div><div><label class="lbl" for="vcard-bio">توضیحات / بیو</label><textarea class="in" id="vcard-bio" rows="2" placeholder=""></textarea></div></div><div id="form-location" class="type-form fs hidden"><div class="g2 f2"><div><label class="lbl" for="loc-lat">عرض جغرافیایی (Lat)</label><input class="in ltr" type="text" id="loc-lat" placeholder="35.6892" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="decimal"></div><div><label class="lbl" for="loc-lng">طول جغرافیایی (Lng)</label><input class="in ltr" type="text" id="loc-lng" placeholder="51.3890" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="decimal"></div></div></div><div id="form-event" class="type-form fs hidden"><div><label class="lbl" for="event-title">عنوان رویداد یا جلسه</label><input class="in" type="text" id="event-title" placeholder="" ></div><div class="g2"><div><label class="lbl" for="event-start">شروع</label><input class="in ltr" type="datetime-local" id="event-start" placeholder="" autocomplete="off" autocapitalize="off" spellcheck="false" ></div><div><label class="lbl" for="event-end">پایان</label><input class="in ltr" type="datetime-local" id="event-end" placeholder="" autocomplete="off" autocapitalize="off" spellcheck="false" ></div></div><div><label class="lbl" for="event-location">محل برگزاری (اختیاری)</label><input class="in" type="text" id="event-location" placeholder="" ></div></div><div id="form-crypto" class="type-form fs hidden"><div class="g2"><div><label class="lbl" for="crypto-coin">ارز</label><select class="in" id="crypto-coin"><option value="bitcoin" selected>Bitcoin (BTC)</option><option value="ethereum">Ethereum (ETH)</option><option value="tether">Tether (USDT)</option><option value="tron">Tron (TRX)</option></select></div><div><label class="lbl" for="crypto-address">آدرس والت (Address)</label><input class="in ltr" type="text" id="crypto-address" placeholder="" autocomplete="off" autocapitalize="off" spellcheck="false" ></div></div><div><label class="lbl" for="crypto-amount">مقدار رمزارز (اختیاری)</label><input class="in ltr" type="text" id="crypto-amount" placeholder="" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="decimal"></div></div></div>
+    </section>
+
+    <aside class="card a-p pv">
+      <div class="pvh"><div class="h" style="margin:0">پیش‌نمایش زنده</div><span class="tag">HQ Vector</span></div>
+      <div id="canvas-container">در حال آماده‌سازی…</div>
+      <div class="acts">
+        <button id="btn-png" type="button" class="btn p"><span>دانلود (PNG)</span></button>
+        <button id="btn-svg" type="button" class="btn"><span>وکتور (SVG)</span></button>
+        <button id="btn-copy" type="button" class="btn s full">📋 کپی متن/محتوای QR</button>
+      </div>
+    </aside>
+
+    <section class="card a-s fs">
+      <div class="h" style="margin:0">۲ · ظاهر و کیفیت خروجی</div>
+      <div class="g2 f2"><div><label class="lbl" for="dots-type">طرح نقطه‌ها (Dots)</label><select class="in" id="dots-type"><option value="rounded" selected>مدرن و گرد (Rounded)</option><option value="dots">دایره کامل (Dots)</option><option value="classy">زاویه‌دار (Classy)</option><option value="extra-rounded">فوق‌گرد (Extra-rounded)</option><option value="square">مربعی کلاسیک (Square)</option></select></div><div><label class="lbl" for="corners-type">طرح گوشه‌ها (Corners)</label><select class="in" id="corners-type"><option value="extra-rounded" selected>گوشه‌های کاملاً گرد</option><option value="dot">دایره‌ای (Dot)</option><option value="square">مربعی استاندارد</option></select></div></div>
+      <div class="g2 f2"><div><label class="lbl" for="qr-margin">حاشیه امن (Quiet Zone)</label><select class="in" id="qr-margin"><option value="15">حاشیه ملایم (15px)</option><option value="25" selected>حاشیه استاندارد (25px)</option><option value="35">حاشیه عریض (35px)</option><option value="0">بدون حاشیه (0px)</option></select></div><div><label class="lbl" for="qr-size">کیفیت خروجی (رزولوشن)</label><select class="in" id="qr-size"><option value="1200">مناسب وب - 1200px</option><option value="2000" selected>مناسب چاپ - 2000px</option><option value="3000">اولترا HD بنر - 3000px</option></select></div></div>
+      <div class="g2 f2">
+        <div class="clr"><span>رنگ کد</span><div><input type="color" id="qr-color" value="#000000"><span id="qr-color-val">#000000</span></div></div>
+        <div class="clr"><span>رنگ زمینه</span><div><input type="color" id="bg-color" value="#ffffff"><span id="bg-color-val">#FFFFFF</span></div></div>
+      </div>
+      <div class="logo-row">
+        <div><b>لوگو یا آیکون اختصاصی</b><small>تصویر وسط QR کد (اختیاری)</small></div>
+        <div class="acts2">
+          <label class="btn sm">انتخاب فایل<input type="file" id="logo-input" accept="image/*" hidden></label>
+          <button id="remove-logo" type="button" class="btn sm d hidden">حذف</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><div><span>Developed by</span> <b>Majid Ranjbar</b></div></footer>
+</div>
+<script>
+    const $ = id => document.getElementById(id);
+    let activeType = "url";
+    let logoDataUrl = "", logoVer = 0;
+    let deferredPrompt = null;
+    let qrCode = null;
+    let updateTimeout = null; // Debounce
+    let lastSig = "", exporting = false, pending = false;
+
+const ENC = new TextEncoder();
+    // تبدیل هوشمند ارقام فارسی و عربی به انگلیسی
+    function toEnglishDigits(str) {
+      if (!str) return "";
+      const persianDigits = [/۰/g, /۱/g, /۲/g, /۳/g, /۴/g, /۵/g, /۶/g, /۷/g, /۸/g, /۹/g];
+      const arabicDigits  = [/٠/g, /١/g, /٢/g, /٣/g, /٤/g, /٥/g, /٦/g, /٧/g, /٨/g, /٩/g];
+      let result = str.toString();
+      for (let i = 0; i < 10; i++) {
+        result = result.replace(persianDigits[i], i).replace(arabicDigits[i], i);
+      }
+      return result;
+    }
+
+    // راهکار انکود بایت‌های فارسی/یونیکد برای موتور QR
+    function fixPersian(str) {
+      if (!str) return "";
+      try {
+        return unescape(encodeURIComponent(str));
+      } catch (e) {
+        return str;
+      }
+    }
+
+    // تبدیل زمان محلی به فرمت iCal برای تقویم (رفع باگ اختلاف ساعت)
+    function formatToiCalDate(dateTimeLocal) {
+      if (!dateTimeLocal) return "";
+      // تبدیل YYYY-MM-DDTHH:mm به YYYYMMDDTHHmm00
+      return dateTimeLocal.replace(/[-:]/g, "").replace("T", "T") + "00";
+    }
+
+    // Format Generator for Standards
+    function getFormattedPayload() {
+      switch(activeType) {
+        case "url": {
+          let val = document.getElementById("input-url").value.trim();
+          return val || "https://example.com";
+        }
+        case "bank": {
+          const bHolder = document.getElementById("bank-holder").value.trim();
+          const bBank = document.getElementById("bank-name").value.trim();
+          const bCard = toEnglishDigits(document.getElementById("bank-card").value.trim().replace(/[\s-]/g, ''));
+          const bAcc = toEnglishDigits(document.getElementById("bank-acc").value.trim());
+          let bIban = toEnglishDigits(document.getElementById("bank-iban").value.trim().replace(/\s/g, '')).toUpperCase();
+          if (bIban && !bIban.startsWith("IR")) bIban = "IR" + bIban;
+
+          let bankLines = [];
+          if (bHolder) bankLines.push(`صاحب حساب: ${bHolder}`);
+          if (bBank) bankLines.push(`بانک: ${bBank}`);
+          if (bCard) {
+            const formattedCard = bCard.match(/.{1,4}/g)?.join(' ') || bCard;
+            bankLines.push(`شماره کارت:\n${formattedCard}`);
+          }
+          if (bAcc) bankLines.push(`شماره حساب:\n${bAcc}`);
+          if (bIban) bankLines.push(`شماره شبا:\n${bIban}`);
+
+          return bankLines.length > 0 ? bankLines.join("\n\n") : "اطلاعات حساب بانکی";
+        }
+        case "text": {
+          return document.getElementById("input-text").value.trim() || " ";
+        }
+        case "wifi": {
+          const ssid = document.getElementById("wifi-ssid").value.trim();
+          const pass = document.getElementById("wifi-pass").value.trim();
+          const enc = document.querySelector('input[name="wifi-type"]:checked')?.value || 'WPA';
+          return `WIFI:T:${enc};S:${ssid};P:${pass};;`;
+        }
+        case "phone": {
+          const tel = toEnglishDigits(document.getElementById("input-phone").value.trim().replace(/[\s-]/g, ''));
+          return tel ? `tel:${tel}` : "tel:+989120000000";
+        }
+        case "sms": {
+          const smsNum = toEnglishDigits(document.getElementById("sms-phone").value.trim().replace(/[\s-]/g, ''));
+          const smsBody = document.getElementById("sms-body").value.trim();
+          return `SMSTO:${smsNum}:${smsBody}`;
+        }
+        case "email": {
+          const to = document.getElementById("email-to").value.trim();
+          const sub = encodeURIComponent(document.getElementById("email-subject").value.trim());
+          const body = encodeURIComponent(document.getElementById("email-body").value.trim());
+          return `mailto:${to}?subject=${sub}&body=${body}`;
+        }
+        case "vcard": {
+          const get = id => document.getElementById(id).value.trim();
+          const escapeText = value => String(value || "").replace(/\\/g, "\\\\").replace(/\r?\n/g, "\\n").replace(/,/g, "\\,").replace(/;/g, "\\;");
+          const lines = ["BEGIN:VCARD", "VERSION:3.0"];
+          const fn = get("vcard-fn") || "بدون نام";
+          lines.push(`FN;CHARSET=UTF-8:${escapeText(fn)}`);
+          lines.push(`N;CHARSET=UTF-8:${escapeText(fn)};;;;`);
+          
+          const org = get("vcard-org");
+          const title = get("vcard-title");
+          if (org) lines.push(`ORG;CHARSET=UTF-8:${escapeText(org)}`);
+          if (title) lines.push(`TITLE;CHARSET=UTF-8:${escapeText(title)}`);
+          
+          [...document.querySelectorAll("#vcard-phones input")]
+            .map(i => toEnglishDigits(i.value.trim()))
+            .filter(Boolean)
+            .forEach(phone => lines.push(`TEL;TYPE=CELL:${escapeText(phone)}`));
+            
+          const email = get("vcard-email");
+          if (email) lines.push(`EMAIL;TYPE=INTERNET:${escapeText(email)}`);
+          
+          [["vcard-website", "WORK"], ["vcard-instagram", "X-INSTAGRAM"],
+           ["vcard-whatsapp", "X-WHATSAPP"], ["vcard-telegram", "X-TELEGRAM"],
+           ["vcard-bale", "X-BALE"], ["vcard-eitaa", "X-EITAA"],
+           ["vcard-location", "X-LOCATION"]].forEach(([id, type]) => {
+            const url = get(id);
+            if (url) lines.push(`URL;TYPE=${type}:${url.replace(/[\r\n]/g, "")}`);
+          });
+          
+          const bio = get("vcard-bio");
+          if (bio) lines.push(`NOTE;CHARSET=UTF-8:${escapeText(bio)}`);
+          lines.push("END:VCARD");
+          
+          // Fold lines to standard 75 chars
+          const folded = [];
+          for (const line of lines) {
+            let part = "", byteCount = 0;
+            for (const char of line) {
+              const size = ENC.encode(char).length;
+              if (byteCount + size > (part ? 75 : 74)) { folded.push(part); part = " " + char; byteCount = 1 + size; }
+              else { part += char; byteCount += size; }
+            }
+            folded.push(part);
+          }
+          return folded.join("\r\n");
+        }
+        case "location": {
+          const lat = toEnglishDigits(document.getElementById("loc-lat").value.trim()) || "35.6892";
+          const lng = toEnglishDigits(document.getElementById("loc-lng").value.trim()) || "51.3890";
+          return `https://www.google.com/maps?q=${lat},${lng}`;
+        }
+        case "event": {
+          const title = document.getElementById("event-title").value.trim() || "رویداد";
+          const start = formatToiCalDate(document.getElementById("event-start").value);
+          const end = formatToiCalDate(document.getElementById("event-end").value);
+          const eloc = document.getElementById("event-location").value.trim();
+          return `BEGIN:VEVENT\nSUMMARY:${title}\nDTSTART:${start}\nDTEND:${end}\nLOCATION:${eloc}\nEND:VEVENT`;
+        }
+        case "crypto": {
+          const coin = document.getElementById("crypto-coin").value;
+          const addr = document.getElementById("crypto-address").value.trim();
+          const amt = toEnglishDigits(document.getElementById("crypto-amount").value.trim());
+          if (coin === "bitcoin") return `bitcoin:${addr}${amt ? '?amount='+amt : ''}`;
+          if (coin === "ethereum") return `ethereum:${addr}${amt ? '?value='+amt : ''}`;
+          if (coin === "tron") return `tron:${addr}${amt ? '?amount='+amt : ''}`;
+          return `${coin}:${addr}${amt ? '?amount='+amt : ''}`;
+        }
+        default:
+          return "https://example.com";
+      }
+    }
+
+    // ---- اندازه‌ها: BASE فقط مبنای نسبت حاشیه است (مثل نسخه‌ی قبل)؛ پیش‌نمایش با DPR واضح‌تر رسم می‌شود ----
+    const BASE = 240;
+    const PV = Math.round(280 * Math.min(window.devicePixelRatio || 1, 2));
+    const marginVal = () => { const n = parseInt($("qr-margin").value, 10); return isNaN(n) ? 25 : n; };
+    const pvMargin = () => Math.round(marginVal() * PV / BASE);
+
+    function readOptions() {
+      return {
+        data: fixPersian(getFormattedPayload()),
+        margin: pvMargin(),
+        dotsOptions: { color: $("qr-color").value, type: $("dots-type").value },
+        backgroundOptions: { color: $("bg-color").value },
+        cornersSquareOptions: { type: $("corners-type").value }
+      };
+    }
+    const signature = o => JSON.stringify([o.data, o.margin, o.dotsOptions, o.backgroundOptions, o.cornersSquareOptions, logoVer]);
+
+    function initQR() {
+      const o = readOptions();
+      qrCode = new QRCodeStyling({
+        width: PV, height: PV, margin: o.margin, type: "canvas", data: o.data,
+        qrOptions: { errorCorrectionLevel: 'Q' },
+        dotsOptions: o.dotsOptions, backgroundOptions: o.backgroundOptions, cornersSquareOptions: o.cornersSquareOptions,
+        imageOptions: { crossOrigin: "anonymous", margin: 4, imageSize: 0.35 }
+      });
+      lastSig = signature(o);
+      const c = $("canvas-container"); c.textContent = ""; qrCode.append(c);
+    }
+
+    // رندر فقط وقتی چیزی واقعاً عوض شده باشد
+    function updateQR() {
+      if (!qrCode) return;
+      clearTimeout(updateTimeout);
+      updateTimeout = setTimeout(() => {
+        if (exporting) { pending = true; return; }
+        const o = readOptions(), s = signature(o);
+        if (s === lastSig) return;
+        lastSig = s;
+        qrCode.update({ ...o, image: logoDataUrl || null });
+      }, 150);
+    }
+
+    // موتور QR: اول jsDelivr (تگ بالای صفحه)، اگر نیامد unpkg
+    function boot() {
+      if (window.QRCodeStyling) return initQR();
+      const s = document.createElement("script");
+      s.src = "https://unpkg.com/qr-code-styling@1.5.0/lib/qr-code-styling.js";
+      s.crossOrigin = "anonymous";
+      s.onload = initQR;
+      s.onerror = () => { $("canvas-container").textContent = "بارگذاری موتور QR ناموفق بود؛ اینترنت را بررسی و صفحه را رفرش کنید."; };
+      document.head.appendChild(s);
+    }
+    window.addEventListener("DOMContentLoaded", boot);
+
+    // یک شنونده برای همه‌ی فیلدها (به‌جای شنونده روی هر فیلد)
+    const onField = e => { if (e.target.matches("input, select, textarea")) updateQR(); };
+    document.addEventListener("input", onField);
+    document.addEventListener("change", onField);
+
+    // PWA Install Prompt
+    window.addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredPrompt = e; $("install-banner").classList.remove("hidden"); });
+    window.addEventListener("appinstalled", () => $("install-banner").classList.add("hidden"));
+    $("btn-install").addEventListener("click", async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      if (outcome === "accepted") $("install-banner").classList.add("hidden");
+      deferredPrompt = null;
+    });
+
+    // Dropdown
+    const menu = $("dropdown-menu"), toggle = $("dropdown-toggle");
+    const setMenu = open => {
+      menu.classList.toggle("hidden", !open);
+      toggle.setAttribute("aria-expanded", open);
+      $("dropdown-arrow").style.transform = open ? "rotate(180deg)" : "rotate(0deg)";
+    };
+    toggle.addEventListener("click", e => { e.stopPropagation(); setMenu(menu.classList.contains("hidden")); });
+    document.addEventListener("click", () => setMenu(false));
+    document.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
+    const items = document.querySelectorAll(".dropdown-item");
+    items.forEach(item => item.addEventListener("click", () => {
+      activeType = item.getAttribute("data-type");
+      $("selected-icon").textContent = item.getAttribute("data-icon");
+      $("selected-label").textContent = item.getAttribute("data-title");
+      $("selected-desc").textContent = item.querySelector("small").textContent;
+      items.forEach(i => i.classList.toggle("on", i === item));
+      document.querySelectorAll(".type-form").forEach(f => f.classList.add("hidden"));
+      const form = $(`form-${activeType}`);
+      if (form) form.classList.remove("hidden");
+      setMenu(false);
+      updateQR();
+    }));
+
+    // vCard: Dynamic phone numbers
+    $("add-vcard-phone").addEventListener("click", () => {
+      const row = document.createElement("div");
+      row.className = "acts2";
+      const input = document.createElement("input");
+      input.type = "tel"; input.inputMode = "tel"; input.placeholder = "شماره تماس";
+      input.className = "in ltr vcard-phone-input";
+      input.autocomplete = "off";
+      const del = document.createElement("button");
+      del.type = "button"; del.textContent = "🗑"; del.title = "حذف شماره"; del.setAttribute("aria-label", "حذف شماره");
+      del.className = "btn sm d";
+      del.addEventListener("click", () => { row.remove(); updateQR(); });
+      row.append(input, del);
+      $("vcard-phones").appendChild(row);
+      updateQR();
+    });
+
+    $("qr-color").addEventListener("input", e => { $("qr-color-val").textContent = e.target.value.toUpperCase(); });
+    $("bg-color").addEventListener("input", e => { $("bg-color-val").textContent = e.target.value.toUpperCase(); });
+
+    // Logo: قبل از استفاده کوچک می‌شود (هر رندر دوباره عکس را دیکود می‌کند؛ ۱۲۰۰px برای خروجی ۳۰۰۰px کاملاً کافی است)
+    function shrinkLogo(url, max = 1200) {
+      return new Promise(resolve => {
+        const img = new Image();
+        img.onload = () => {
+          const w = img.naturalWidth, h = img.naturalHeight;
+          if (!w || !h || Math.max(w, h) <= max) return resolve(url);
+          const k = max / Math.max(w, h), c = document.createElement("canvas");
+          c.width = Math.round(w * k); c.height = Math.round(h * k);
+          c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+          try { resolve(/^data:image\/jpe?g/.test(url) ? c.toDataURL("image/jpeg", 0.92) : c.toDataURL("image/png")); } catch (e) { resolve(url); }
+        };
+        img.onerror = () => resolve(url);
+        img.src = url;
+      });
+    }
+    $("logo-input").addEventListener("change", e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = async () => {
+        logoDataUrl = await shrinkLogo(reader.result); logoVer++;
+        $("remove-logo").classList.remove("hidden");
+        updateQR();
+      };
+      reader.readAsDataURL(file);
+    });
+    $("remove-logo").addEventListener("click", () => {
+      logoDataUrl = ""; logoVer++;
+      $("logo-input").value = "";
+      $("remove-logo").classList.add("hidden");
+      updateQR();
+    });
+
+    // High-Resolution Downloads
+    $("btn-png").addEventListener("click", async () => {
+      if (!qrCode || exporting) return;
+      const btn = $("btn-png"), originalText = btn.innerHTML;
+      btn.textContent = "⏳ در حال آماده‌سازی...";
+      exporting = true;
+      try {
+        const targetSize = parseInt($("qr-size").value) || 2000;
+        const exportMargin = Math.round(marginVal() * (targetSize / BASE));
+        await qrCode.update({ width: targetSize, height: targetSize, margin: exportMargin });
+        await qrCode.download({ name: `qr-${activeType}-${Date.now()}`, extension: "png" });
+      } catch (err) {
+        console.error("Download Error:", err);
+      } finally {
+        try { await qrCode.update({ width: PV, height: PV, margin: pvMargin() }); } catch (e) {}
+        exporting = false;
+        btn.innerHTML = originalText;
+        if (pending) { pending = false; updateQR(); }
+      }
+    });
+    $("btn-svg").addEventListener("click", async () => {
+      if (!qrCode) return;
+      await qrCode.download({ name: `qr-${activeType}-${Date.now()}`, extension: "svg" });
+    });
+
+    // Copy Raw QR String
+    $("btn-copy").addEventListener("click", async () => {
+      const text = getFormattedPayload(), btn = $("btn-copy");
+      try { await navigator.clipboard.writeText(text); }
+      catch (e) { const t = document.createElement("textarea"); t.value = text; document.body.appendChild(t); t.select(); document.execCommand("copy"); t.remove(); }
+      btn.textContent = "✅ در حافظه کپی شد!";
+      setTimeout(() => { btn.textContent = "📋 کپی متن/محتوای QR"; }, 2000);
+    });
+
+    // Offline Service Worker
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => { navigator.serviceWorker.register("./sw.js").then(r => r.update()).catch(() => {}); });
+    }
+
+</script>
+</body>
+</html>
